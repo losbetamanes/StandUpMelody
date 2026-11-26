@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Betamanes | Stand-Up Melody</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            padding-top: 70px; /* Espacio para el menú fijo superior */
+        }
+
+        /* 1. MENÚ DE NAVEGACIÓN SUPERIOR FIJO */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+        }
+        .nav-logo {
+            font-weight: 800;
+            font-size: 18px;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-logo span {
+            color: #d4af37;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        nav a {
+            color: #cccccc;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* 2. BOTONES FLOTANTES FIJOS (INCLUYE BETATICKETS) */
+        .floating-buttons {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-gold {
+            background-color: #d4af37;
+            color: #000000;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.03);
+            background-color: #e5be3e;
+        }
+        .btn-tickets {
+            background-color: #ffffff;
+            color: #000000;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+        }
+        .btn-tickets:hover {
+            background-color: #e6e6e6;
+        }
+
+        /* 3. PORTADA (HERO) */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(11,11,11,0.3) 0%, rgba(11,11,11,0.95) 100%), url('foto1.png') center 45%/cover no-repeat;
+            padding: 0 20px;
+        }
+        .hero-logo {
+            max-width: 420px;
+            width: 80%;
+            height: auto;
+            margin-top: 290px;
+            margin-bottom: 0px;
+            filter: drop-shadow(0px 4px 15px rgba(0,0,0,0.7));
+        }
+        .subtitle {
+            font-size: clamp(10px, 3vw, 12px);
+            color: #d4af37;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* 4. EFECTO MARQUEE (CINTA DE CIUDADES EN MOVIMIENTO) */
+        .marquee-container {
+            width: 100%;
+            background-color: #d4af37;
+            color: #000000;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 14px 0;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+        }
+        .marquee-track {
+            display: inline-flex;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-item {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ESTRUCTURA DE SECCIONES */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-tag {
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #d4af37;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        h2 {
+            font-size: 38px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* GRIDS & TARJETAS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        @media (min-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .card-box {
+            background: #141414;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #222222;
+        }
+        .img-featured {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid #222;
+        }
+
+        /* SECCIÓN DE VIDEOS */
+        .video-card {
+            background: #141414;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: border-color 0.3s ease;
+        }
+        .video-card:hover {
+            border-color: #d4af37;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        /* GALERÍA RESPONSIVA */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        /* FORMULARIO */
+        .form-container { max-width: 700px; margin: 0 auto; }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background: #141414;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #222;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+        label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        input, select, textarea {
+            width: 100%; padding: 13px; background: #0b0b0b; border: 1px solid #333;
+            border-radius: 8px; color: white; font-family: 'Montserrat', sans-serif;
+        }
+        .submit-btn {
+            background-color: #d4af37; color: #000; padding: 15px; border: none;
+            border-radius: 8px; font-weight: 800; cursor: pointer; text-transform: uppercase;
+        }
+
+        /* 5. FOOTER & REDES SOCIALES (REF 2) */
+        footer {
+            padding: 60px 20px 40px 20px;
+            text-align: center;
+            background-color: #070707;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            border-color: #d4af37;
+            color: #d4af37;
+            transform: translateY(-3px);
+        }
+        .copyright {
+            font-size: 12px;
+            color: #666666;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .creator-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #aaaaaa;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: border-color 0.3s ease;
+        }
+        .creator-badge:hover {
+            border-color: #d4af37;
+        }
+        .creator-badge strong {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ FIJO SUPERIOR -->
+    <header>
+        <a href="#" class="nav-logo">LOS <span>BETAMANES</span></a>
+        <nav>
+            <ul>
+                <li><a href="#bio">Bio</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#musica">Música</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#booking">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- BOTONES FLOTANTES (INCLUYE BETATICKETS) -->
+    <div class="floating-buttons">
+
+        <a href="#musica" class="btn-gold">🎵 ESCUCHAR</a>
+        <a href="#booking" class="btn-gold">💬 BOOKING</a>
+        <a href="https://betatickets.carrd.co/" target="_blank" class="btn-gold btn-tickets">🎟️ BETATICKETS</a>
+        
+    </div>
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero" style="max-width: 100%; padding-bottom: 40px;">
+        <img src="logo.png" alt="Los Betamanes Logo" class="hero-logo">
+        <p class="subtitle">COMEDIA + MÚSICA EN VIVO</p>
+    </section>
+
+    <!-- CINTA EN MOVIMIENTO (CIUDADES / TOUR) -->
+    <div class="marquee-container">
+        <div class="marquee-track">
+            <div class="marquee-item">CALI • BOGOTÁ • MEDELLÍN • CERRITO • ITAGUI • PALMIRA • POPAYAN • SANTANDER DE QUILICHAO • </div>
+            <div class="marquee-item">CALI • BOGOTÁ • MEDELLÍN • CERRITO • ITAGUI • PALMIRA • POPAYAN • SANTANDER DE QUILICHAO • </div>
+<div class="marquee-item">CALI • BOGOTÁ • MEDELLÍN • CERRITO • ITAGUI • PALMIRA • </div> 
+        </div>
+    </div>
+
+    <!-- SECCIÓN BIO -->
+   <!-- SECCIÓN BIO / ENGANCHE COMERCIAL Y TAQUILLA -->
+    <section id="bio">
+        <div class="section-header">
+            <p class="section-tag">El Origen & Propuesta</p>
+            <h2>Bio Los Betamanes</h2>
+        </div>
+
+        <div class="grid-2" style="align-items: center;">
+            <div>
+                <p class="section-tag" style="font-size: 11px; margin-bottom: 5px;">Stand-Up Melody</p>
+                <h3 style="font-size: 26px; color: #d4af37; margin-bottom: 15px;">Fraternidad, Comedia & Música en Vivo</h3>
+                <p style="color: #ccc; line-height: 1.7; margin-bottom: 15px; font-size: 15px;">
+                    Los Betamanes son los creadores del <strong>Stand-Up Melody</strong>, un espectáculo de alto impacto que fusiona la agudeza de la comedia en vivo con la potencia de la música interpretada en directo.
+                </p>
+                <p style="color: #ccc; line-height: 1.7; margin-bottom: 15px; font-size: 15px;">
+                    A través de parodias y canciones con influencias de diversas partes del mundo, el show es una fraternidad de hombres reales que cuestiona con humor los valores del "hombre alfa" para reivindicar al <strong>hombre beta</strong>: ese ser en permanente evolución, sin miedo a sentir ni a expresar sus emociones.
+                </p>
+                <p style="color: #ffffff; font-weight: 600; line-height: 1.6; font-size: 15px;">
+                    Historias reales, comedia hilarante y música de primer nivel en un formato probado para agotar boletería en teatros, festivales y eventos de gran escala.
+                </p>
+            </div>
+            <div>
+                <img src="foto2.png" alt="Los Betamanes Bio" class="img-featured">
+            </div>
+        </div>
+    </section>
+
+ <!-- SECCIÓN VIDEOS / SHOWS EN VIVO -->
+    <section id="videos">
+        <div class="section-header">
+            <p class="section-tag">En Video</p>
+            <h2>Nuestros Shows y Clips</h2>
+        </div>
+        <div class="grid-2" style="gap: 30px;">
+            
+            <!-- Video 1 -->
+            <div class="video-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/Tuizb78uGW8" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>Show en Vivo / Clip Oficial</h3>
+                    <p style="font-size: 13px; color: #aaa;">Stand-Up Melody en escena</p>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/KdbaTqQXr_U" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>Par de Marranos & Comedia</h3>
+                    <p style="font-size: 13px; color: #aaa;">Momentos destacados del show</p>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/jj7IkUpvXlQ" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>La Culpa es de la Plancha</h3>
+                    <p style="font-size: 13px; color: #aaa;">Música y humor sin filtros</p>
+                </div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/YW07Rp_uCRc" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>Fraternidad y Reflexión</h3>
+                    <p style="font-size: 13px; color: #aaa;">Lo mejor de la gira en directo</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN MÚSICA / NUEVO ÁLBUM (DOS COLUMNAS) -->
+    <section id="musica">
+        <div class="section-header">
+            <p class="section-tag">Lanzamiento Oficial</p>
+            <h2>Nuevo Álbum</h2>
+        </div>
+        <div class="card-box" style="max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px; align-items: center;">
+            <div style="flex: 1; min-width: 250px; text-align: center;">
+                <img src="album.jpg" alt="Carátula Nuevo Álbum" style="width: 100%; max-width: 280px; border-radius: 12px; border: 1px solid #333; box-shadow: 0 8px 25px rgba(0,0,0,0.6);">
+            </div>
+            <div style="flex: 1.5; min-width: 280px; text-align: left;">
+                <h3 style="font-size: 24px; margin-bottom: 10px; color: #d4af37;">Stand-Up Melody</h3>
+                <p style="font-size: 15px; color: #ccc; margin-bottom: 20px; line-height: 1.6;">Ya disponible nuestra más reciente producción discográfica. Una mezcla única entre el humor punzante y los arreglos musicales de alta factura que definen nuestra identidad.</p>
+                <a href="https://betatickets.carrd.co/" target="_blank" class="btn-gold" style="display: inline-flex; width: auto; padding: 12px 25px;">🎧 ESCUCHAR EN STREAMING</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA -->
+    <section id="galeria">
+        <div class="section-header">
+            <p class="section-tag">Galería</p>
+            <h2>En Fotos</h2>
+        </div>
+        <div class="gallery-grid">
+            <img src="gal111.jpg" alt="Galería Los Betamanes 111">
+            
+            <img src="gal1.JPG" alt="Galería Los Betamanes 1">
+            <img src="gal0.JPG" alt="Galería Los Betamanes 0">
+            <img src="gal2.JPG" alt="Galería Los Betamanes 2">
+            <img src="gal3.JPG" alt="Galería Los Betamanes 3">
+            <img src="gal4.JPG" alt="Galería Los Betamanes 4">
+            <img src="gal5.JPG" alt="Galería Los Betamanes 5">
+            <img src="gal6.jpg" alt="Galería Los Betamanes 6">
+            <img src="gal7.jpg" alt="Galería Los Betamanes 7">
+  
+            <img src="gal10.JPG" alt="Galería Los Betamanes 10">
+            <img src="gal11.JPG" alt="Galería Los Betamanes 11">
+            
+            <img src="gal66.jpg" alt="Galería Los Betamanes 66">
+            
+            
+        </div>
+    </section>
+
+    <!-- SECCIÓN BOOKING Y WHATSAPP -->
+    <section id="booking">
+        <div class="section-header">
+            <p class="section-tag">Booking . Contrataciones</p>
+            <h2>Llévanos a tu Evento</h2>
+        </div>
+        <div class="form-container">
+            <form id="whatsappForm">
+                <div class="form-group">
+                    <label>Tu Nombre *</label>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <label>Empresa u Organizador</label>
+                    <input type="text" id="empresa" placeholder="Nombre de la entidad o persona">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="correo" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Evento *</label>
+                    <select id="tipoEvento">
+                        <option value="Show / Teatro">Show / Teatro</option>
+                        <option value="Evento Privado">Evento Privado</option>
+                        <option value="Festival / Concierto">Festival / Concierto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Detalles / Mensaje</label>
+                    <textarea id="mensaje" rows="4" placeholder="Detalles de la fecha o ciudad..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar a WhatsApp 💬</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER CON REDES Y FIRMA BETAPAGES -->
+    <footer>
+        <div class="social-links">
+            <a href="#" class="social-icon" title="Instagram">📷</a>
+            <a href="#" class="social-icon" title="TikTok">🎵</a>
+            <a href="#" class="social-icon" title="YouTube">▶</a>
+            <a href="#" class="social-icon" title="Facebook">f</a>
+            <a href="#" class="social-icon" title="Spotify">🎧</a>
+        </div>
+        <p class="copyright">© 2026 LOS BETAMANES. TODOS LOS DERECHOS RESERVADOS.</p>
+        <a href="#" class="creator-badge">
+            MADE & CERTIFIED BY <strong>BETAPAGES</strong>
+        </a>
+    </footer>
+
+    <script>
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nombre = document.getElementById('nombre').value;
+        const empresa = document.getElementById('empresa').value || 'No especificada';
+        const correo = document.getElementById('correo').value || 'No especificado';
+        const tipoEvento = document.getElementById('tipoEvento').value;
+        const mensaje = document.getElementById('mensaje').value || 'Sin mensaje adicional';
+        
+        const telefono = "573171353854";
+        const textoMensaje = `¡Hola Los Betamanes! 🎭🎵\nQuiero cotizar un evento.\n\n` +
+                             `*Nombre:* ${nombre}\n` +
+                             `*Empresa/Organizador:* ${empresa}\n` +
+                             `*Correo:* ${correo}\n` +
+                             `*Tipo de evento:* ${tipoEvento}\n` +
+                             `*Detalles:* ${mensaje}`;
+        
+        window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(textoMensaje)}`, '_blank');
+    });
+    </script>
+
+</body>
+</html>
